@@ -1,127 +1,83 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>荒牧の天気 | Kindle 通勤・傘特化版</title>
+<title>荒牧の天気 | Kindle</title>
 <style type="text/css">
 *{-webkit-box-sizing:border-box;box-sizing:border-box}
 html,body{margin:0;padding:0;background:#fff;color:#000;font-family:Arial,Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;overflow:hidden;-webkit-text-size-adjust:100%;font-weight:bold}
 #portrait{position:relative;width:540px;height:660px;overflow:visible}
 #dashboard{position:absolute;left:0;top:0;width:660px;height:540px;background:#fff;overflow:hidden;-webkit-transform-origin:0 0;transform-origin:0 0;-webkit-transform:translate(540px,0) rotate(90deg);transform:translate(540px,0) rotate(90deg)}
-.panel{position:absolute;border:2px solid #111;border-radius:10px;background:#fff;overflow:hidden}
-.dark{background:#111;color:#fff;text-align:center;border-radius:7px;font-weight:bold;white-space:nowrap;overflow:hidden}
-#left{left:5px;top:5px;width:145px;height:530px;padding:5px}
-#clock{font:bold 52px/65px Arial,sans-serif;letter-spacing:-2.5px;white-space:nowrap;text-align:center;margin:5px 0 0}
-#date{text-align:center;font-size:15px;line-height:23px;white-space:nowrap;border-bottom:1px solid #222;padding-bottom:5px}
-#nowicon{height:101px;line-height:101px;text-align:center;margin-top:6px}
-#nowicon svg{width:116px;height:99px;vertical-align:middle}
-#nowtemp{text-align:center;font:bold 60px/66px Arial,sans-serif;letter-spacing:-2px;white-space:nowrap}
-#nowtemp small{font-size:31px;letter-spacing:-1px}
-#stats{text-align:center;font-size:17px;line-height:25px;white-space:nowrap;padding:2px 0 5px}
-#windline{font-size:13px}
-#tom{position:absolute;left:5px;right:5px;bottom:17px;height:142px;border-top:1px solid #222;padding-top:4px}
-#tom .dark{font-size:18px;height:25px;line-height:25px}
-#tomcols{margin-top:3px;height:94px;overflow:hidden}
-.tomrow{position:relative;height:46px;border-bottom:1px solid #777;white-space:nowrap}
-.tomrow:last-child{border-bottom:0}
-.tomlabel{position:absolute;left:1px;top:0;font-size:15px;line-height:46px}
-.tomicon{position:absolute;left:34px;top:3px;width:36px;height:38px;text-align:center;line-height:38px}
-.tomicon svg{width:36px;height:37px;vertical-align:middle}
-.tompop{position:absolute;left:72px;right:0;top:0;text-align:center;font:bold 21px/46px Arial,sans-serif;letter-spacing:-.7px}
-.tompop.high{background:#111;color:white;border-radius:4px;line-height:35px;top:5px}
-#tomhint{font-size:10px;line-height:13px;text-align:center}
-#source{position:absolute;bottom:3px;left:4px;right:4px;text-align:center;font-size:9px;font-weight:normal;white-space:nowrap;overflow:hidden}
-#head{position:absolute;left:155px;top:5px;width:500px;height:46px;line-height:46px;font-size:35px}
-#rain{position:absolute;left:155px;top:57px;width:500px;height:116px;background:#e9e9e9;border-radius:10px;overflow:hidden}
-#rainicon{position:absolute;left:5px;top:15px;width:76px;height:86px;border-right:1px solid #555;text-align:center;line-height:86px}
-#rainicon svg{width:67px;height:78px;vertical-align:middle}
-#rainlabel{position:absolute;left:88px;top:11px;font-size:17px;line-height:24px}
-#rainmsg{position:absolute;left:88px;top:38px;width:248px;height:74px;font-size:27px;line-height:32px;letter-spacing:-.5px;overflow:hidden}
-#rainmsg small{display:block;font-size:15px;line-height:19px;letter-spacing:0}
-#umbrella{position:absolute;right:6px;top:7px;width:152px;height:102px;border:2px solid #111;border-radius:15px;text-align:center;font-size:35px;line-height:43px;padding-top:5px;background:#fff;color:#111;overflow:hidden;white-space:nowrap}
-#umbrella.needed{background:#111;color:#fff}#umbrella.unknown{font-size:29px}
-#commute{position:absolute;left:155px;top:180px;width:500px;height:355px;font-size:0;white-space:nowrap}
-.comgroup{display:inline-block;vertical-align:top;width:247px;height:355px;border:2px solid #111;border-radius:10px;padding:4px;overflow:hidden}
-.comgroup+ .comgroup{margin-left:6px}
-.comgroup .dark{height:40px;line-height:40px;font-size:19px;letter-spacing:-.4px}
-.comcols{margin-top:5px;height:298px;white-space:normal}
-.comcell{position:relative;height:96px;margin-bottom:4px;border-radius:8px;background:#f0f0f0;overflow:hidden}
-.comtime{position:absolute;left:3px;top:0;width:64px;text-align:center;font-size:28px;line-height:96px;letter-spacing:-1px;white-space:nowrap}
-.comicon{position:absolute;left:67px;top:0;width:65px;height:96px;line-height:96px;text-align:center}
-.comicon svg{width:63px;height:63px;vertical-align:middle}
-.comvalues{position:absolute;left:134px;right:4px;top:8px;height:80px;border-left:1px solid #555;text-align:center;padding-left:4px;white-space:nowrap}
-.comtemp{font:bold 36px/43px Arial,sans-serif;letter-spacing:-1px}.comtemp small{font-size:22px}
-.compop{border-radius:6px;background:#ddd;height:32px;line-height:32px;font-size:14px;white-space:nowrap;letter-spacing:-.6px}
-.compop b{font:bold 25px/32px Arial,sans-serif}.compop b small{font-size:18px}.compop.full b{font-size:21px}.compop.full b small{font-size:16px}
-.compop.high{background:#111;color:#fff}
+#frame{position:absolute;left:5px;top:5px;width:650px;height:509px;border:4px solid #111;border-radius:20px;overflow:hidden}
+#daily{position:absolute;left:8px;top:10px;bottom:10px;width:198px;border-right:2px solid #111;padding-right:10px}
+#dailyicon{height:224px;line-height:224px;text-align:center;border-bottom:2px solid #999}
+#dailyicon svg{width:182px;height:182px;vertical-align:middle}
+.dailyrow{position:relative;height:124px;white-space:nowrap;text-align:center;border-bottom:2px solid #999}
+.dailyrow.last{border-bottom:0}
+.dailytemp{position:absolute;left:0;top:26px;width:112px;text-align:center;font:bold 53px/62px Arial,sans-serif;letter-spacing:-2px}
+.dailytemp small{font-size:26px;letter-spacing:-1px}
+.delta{position:absolute;right:0;top:42px;width:75px;border-radius:10px;background:#ddd;text-align:center;font:bold 21px/36px Arial,sans-serif;letter-spacing:-.7px;white-space:nowrap}
+#hours{position:absolute;left:216px;right:9px;top:11px;bottom:11px}
+.hour{position:relative;height:230px;background:#f0f0f0;border-radius:13px;overflow:hidden}
+.hour.second{margin-top:22px}
+#separator{position:absolute;top:240px;left:3px;right:3px;border-top:2px solid #999}
+.time{position:absolute;left:5px;top:0;width:150px;height:230px;line-height:230px;text-align:center;font-size:49px;letter-spacing:-2px;white-space:nowrap}
+.hicon{position:absolute;left:156px;top:44px;width:108px;height:142px;line-height:142px;text-align:center;border-left:1px solid #aaa;border-right:1px solid #aaa}
+.hicon svg{width:100px;height:100px;vertical-align:middle}
+.hvals{position:absolute;left:270px;right:7px;top:35px;text-align:center;white-space:nowrap}
+.htemp{font:bold 62px/78px Arial,sans-serif;letter-spacing:-2px}
+.htemp small{font-size:33px;letter-spacing:-1px}
+.hpop{border-radius:14px;background:#d5d5d5;font:bold 48px/64px Arial,sans-serif;letter-spacing:-1px;margin-top:9px}
+.hpop small{font-size:31px}.hpop.high{background:#111;color:#fff}
+.hpop.unknown{background:#fff;border:1px solid #aaa}
+#footer{position:absolute;left:10px;right:10px;bottom:4px;height:17px;font-size:12px;line-height:17px;color:#333;white-space:nowrap;overflow:hidden}
+#status{float:right}#footer.error{font-weight:bold;color:#000}
 svg{display:inline-block;fill:none;stroke:#000;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 </style></head><body>
-<div id="portrait"><div id="dashboard">
-<div id="left" class="panel"><div id="clock">--:--</div><div id="date">--月--日</div><div id="nowicon">--</div><div id="nowtemp">--<small>℃</small></div><div id="stats">体感 <span id="feel">--℃</span><br>湿度 <span id="humid">--%</span><br><span id="windline">風 <span id="wind">--</span></span></div>
-<div id="tom"><div class="dark">明日の天気</div><div id="tomcols"></div><div id="tomhint">降水：1時間最大</div></div><div id="source">Open-Meteo</div></div>
-<div id="head" class="dark">今日の天気</div>
-<div id="commute"><div class="comgroup"><div class="dark">通勤（行き）7–9時</div><div id="am" class="comcols"></div></div><div class="comgroup"><div class="dark">通勤（帰り）17–19時</div><div id="pm" class="comcols"></div></div></div>
-<div id="rain"><div id="rainicon"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#000" d="M5 31C7 14 18 8 32 8S57 14 59 31Q50 25 45 31Q38 25 32 31Q25 25 19 31Q12 25 5 31Z"/><path d="M32 5v43c0 13-15 13-15 2"/></svg></div><div id="rainlabel">次の雨の見込み</div><div id="rainmsg">予報取得中…</div><div id="umbrella" class="unknown">傘<br>確認中</div></div>
-</div></div>
+<div id="portrait"><div id="dashboard"><div id="frame">
+<div id="daily"><div id="dailyicon">—</div>
+<div class="dailyrow"><div id="max" class="dailytemp" aria-label="最高気温">--<small>℃</small></div><div id="maxdiff" class="delta">(--)</div></div>
+<div class="dailyrow last"><div id="min" class="dailytemp" aria-label="最低気温">--<small>℃</small></div><div id="mindiff" class="delta">(--)</div></div></div>
+<div id="hours"><div class="hour"><div class="time">8:00</div><div class="hicon" id="icon8">—</div><div class="hvals"><div class="htemp" id="temp8">--<small>℃</small></div><div class="hpop unknown" id="pop8" aria-label="降水確率">--<small>%</small></div></div></div>
+<div id="separator"></div><div class="hour second"><div class="time">17:00</div><div class="hicon" id="icon17">—</div><div class="hvals"><div class="htemp" id="temp17">--<small>℃</small></div><div class="hpop unknown" id="pop17" aria-label="降水確率">--<small>%</small></div></div></div></div>
+</div><div id="footer"><span id="day">伊丹市荒牧</span><span id="status">予報取得中…</span></div></div></div>
 <script type="text/javascript">
 (function(){'use strict';
 var LAT=34.8107,LON=135.3825,W=['日','月','火','水','木','金','土'];
-var API='https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code,is_day&hourly=temperature_2m,precipitation_probability,rain,showers,weather_code,is_day&timezone=Asia%2FTokyo&forecast_days=6&wind_speed_unit=ms';
-var lastData=null,lastWindow='',lastDate='',fetching=false,fetchFailed=false;
+var API='https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON+'&daily=weather_code,temperature_2m_max,temperature_2m_min&hourly=temperature_2m,precipitation_probability,weather_code,is_day&timezone=Asia%2FTokyo&past_days=1&forecast_days=2';
+var lastDate='',fetching=false,loadedDay='';
 function E(id){return document.getElementById(id)}
 function set(id,v){var e=E(id);if(e&&e.innerHTML!==String(v))e.innerHTML=String(v)}
 function pad(n){return n<10?'0'+n:String(n)}
-function jst(){return new Date((new Date()).getTime()+9*3600000)}
+function demo(){return /[?&]demo=1(?:&|$)/.test(window.location.search)}
+function jst(){return demo()?new Date(Date.UTC(2026,10,28,6,48)):new Date((new Date()).getTime()+9*3600000)}
 function key(d){return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())}
-function plus(d,n){return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+n))}
-function hourKey(day,h){var d=new Date(Date.UTC(parseInt(day.substring(0,4),10),parseInt(day.substring(5,7),10)-1,parseInt(day.substring(8,10),10),h));return key(d)+'T'+pad(d.getUTCHours())}
-function find(h,stamp){for(var i=0;i<h.time.length;i++)if(h.time[i].substring(0,13)===stamp)return i;return -1}
-function num(n){return typeof n==='number'&&isFinite(n)?Math.round(n):'--'}
-function pc(n){return typeof n==='number'&&isFinite(n)?Math.round(n)+'%':'--%'}
+function shift(d,n){return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+n))}
+function find(a,stamp){if(!a)return -1;for(var i=0;i<a.length;i++)if(a[i]===stamp)return i;return -1}
+function val(o,f,i){var x=o&&o[f]&&o[f][i];return typeof x==='number'&&isFinite(x)?x:null}
+function round(n){return Math.round(n)}
+function temp(n){return (n===null?'--':round(n))+'<small>℃</small>'}
+function diff(a,b){if(a===null||b===null)return '(--)';var d=round(a)-round(b);return '('+(d>0?'+':d<0?'−':'')+Math.abs(d)+'℃)'}
 function icon(code,isDay){
- var a='<svg viewBox="0 0 64 64" aria-hidden="true">',c='<path fill="#fff" d="M14 48h34a10 10 0 0 0 0-20 17 17 0 0 0-31 3A9 9 0 0 0 14 48Z"/>';
- if(code===0)return a+(isDay?'<circle cx="32" cy="32" r="11"/><path d="M32 4v9M32 51v9M4 32h9M51 32h9M12 12l7 7M45 45l7 7M52 12l-7 7M19 45l-7 7"/>':'<path d="M44 11A22 22 0 1 0 54 45 22 22 0 0 1 44 11Z"/>')+'</svg>';
- if(code===1||code===2)return a+(isDay?'<circle cx="24" cy="20" r="10"/><path d="M24 3v5M8 9l4 4M40 9l-4 4M43 20h5"/>':'<path d="M31 7C13 5 8 27 25 32 17 20 26 11 31 7Z"/>')+c+'</svg>';
- if((code>=51&&code<=67)||(code>=80&&code<=82)||code>=95)return a+c+'<path d="M19 53l-3 7M32 53l-3 7M45 53l-3 7"/></svg>';
- if((code>=71&&code<=77)||(code>=85&&code<=86))return a+c+'<path d="M19 55h8m-4-4v8M35 55h8m-4-4v8"/></svg>';
- return a+c+'</svg>';
+ if(code===null)return '—';
+ var a='<svg viewBox="0 0 64 64" aria-hidden="true">',cloud='<path fill="#fff" d="M14 48h34a10 10 0 0 0 0-20 17 17 0 0 0-31 3A9 9 0 0 0 14 48Z"/>',sun='<circle fill="#ccc" cx="32" cy="32" r="12"/><path d="M32 4v9M32 51v9M4 32h9M51 32h9M12 12l7 7M45 45l7 7M52 12l-7 7M19 45l-7 7"/>';
+ if(code===0)return a+(isDay?sun:'<path fill="#fff" d="M44 11A22 22 0 1 0 54 45 22 22 0 0 1 44 11Z"/>')+'</svg>';
+ if(code===1||code===2)return a+(isDay?'<circle fill="#ccc" cx="24" cy="20" r="11"/><path d="M24 3v5M7 8l5 5M40 8l-5 5M4 20h7M43 20h5"/>':'<path d="M31 7C13 5 8 27 25 32 17 20 26 11 31 7Z"/>')+cloud+'</svg>';
+ if(code===45||code===48)return a+cloud+'<path d="M9 54h46M15 60h34" stroke-width="3"/></svg>';
+ if((code>=71&&code<=77)||(code>=85&&code<=86))return a+cloud+'<path d="M19 55h8m-4-4v8M35 55h8m-4-4v8"/></svg>';
+ if(code>=95)return a+cloud+'<path fill="#ccc" d="M31 47l-8 9h9l-4 7 14-13H32l4-3Z"/></svg>';
+ if((code>=51&&code<=67)||(code>=80&&code<=82))return a+cloud+'<path d="M19 53l-3 7M32 53l-3 7M45 53l-3 7"/></svg>';
+ return a+cloud+'</svg>';
 }
-
-// Hour labels denote the start of the displayed hour. Open-Meteo rain and probability refer to the preceding hour, so read the next timestamp.
-function val(h,field,i){var x=h[field]&&h[field][i];return typeof x==='number'&&isFinite(x)?x:null}
-function info(h,day,t){var i=find(h,hourKey(day,t)),j=find(h,hourKey(day,t+1));return {temp:val(h,'temperature_2m',i),code:val(h,'weather_code',i),day:val(h,'is_day',i)===1,pop:val(h,'precipitation_probability',j)}}
-function rainAmount(h,i){var a=val(h,'rain',i),b=val(h,'showers',i);return a===null||b===null?null:a+b}
-// Household umbrella guideline, not an official warning. Evaluate remaining hours today.
-function rainRisk(r,p){return (p!==null&&p>=40)||(r!==null&&r>=0.2)}
-function umbrellaState(h,now){var today=key(now),start=now.getUTCHours(),unknown=false;for(var t=start;t<24;t++){var i=find(h,hourKey(today,t+1)),r=rainAmount(h,i),p=val(h,'precipitation_probability',i);if(rainRisk(r,p))return 'needed';if(r===null||p===null)unknown=true;}return unknown?'unknown':'unneeded'}
-function showUmbrella(state){var e=E('umbrella');if(e.className!==state)e.className=state;set('umbrella',state==='needed'?'傘<br>必要！':state==='unneeded'?'傘<br>不要！':'傘<br>要確認')}
-
-function maxPop(h,day,t,n){var best=0;for(var k=0;k<n;k++){var p=info(h,day,t+k).pop;if(p===null)return null;best=Math.max(best,p)}return best}
-function ico(x){return x.code===null?'—':icon(x.code,x.day)}
-function temp(x){return num(x)+'<small>℃</small>'}
-function pop(x){return (x===null?'--':Math.round(x))+'<small>%</small>'}
-function commute(h,day,start){var s='';for(var t=start;t<start+3;t++){var x=info(h,day,t);s+='<div class="comcell"><div class="comtime">'+t+'時</div><div class="comicon">'+ico(x)+'</div><div class="comvalues"><div class="comtemp">'+temp(x.temp)+'</div><div class="compop'+(x.pop!==null&&x.pop>=50?' high':'')+(x.pop!==null&&Math.round(x.pop)>=100?' full':'')+'">降水 <b>'+pop(x.pop)+'</b></div></div></div>'}return s}
-// Half-day summaries use the maximum hourly probability, not a calculated 12-hour probability.
-function tomorrow(h,day,start,label){var worst=null,wet=null,represent=null,mid=start===0?9:15;for(var t=start;t<start+12;t++){var x=info(h,day,t),j=find(h,hourKey(day,t+1)),r=rainAmount(h,j);if(x.code!==null&&(!represent||t===mid))represent=x;if(x.pop!==null&&(worst===null||x.pop>worst)){worst=x.pop;}if(r!==null&&r>=0.2&&(!wet||r>wet.r)){wet={r:r,code:x.code,day:x.day}}}if(wet){represent={code:61,day:true};}if(!represent)represent={code:null,day:true};var p=maxPop(h,day,start,12);return '<div class="tomrow"><div class="tomlabel">'+label+'</div><div class="tomicon">'+ico(represent)+'</div><div class="tompop'+(p!==null&&p>=50?' high':'')+'">'+pc(p)+'</div></div>'}
-function demoMode(){return /[?&]demo=1(?:&|$)/.test(window.location.search)}
-function nowTime(){if(!demoMode())return jst();var m=window.location.search.match(/[?&]hour=(\d{1,2})/);return new Date(Date.UTC(2026,10,28,m?Math.min(23,parseInt(m[1],10)):6,48))}
-function rainMessage(h,now){var today=key(now),tom=key(plus(now,1)),start=now.getUTCHours(),unknown=false;for(var i=0;i<48;i++){var k=find(h,hourKey(today,start+i+1)),r=rainAmount(h,k),p=val(h,'precipitation_probability',k);if(rainRisk(r,p)){var stamp=hourKey(today,start+i),day=stamp.substring(0,10),hr=parseInt(stamp.substring(11,13),10),lbl=day===today?'今日':day===tom?'明日':day.substring(5).replace('-','/');if(unknown)return '雨の時刻 要確認<small>一部予報データ不足</small>';return (i===0?'現在 '+hr+'時台':lbl+' '+hr+'時ごろから')+(p===null?'':'<small>降水確率 '+Math.round(p)+'%</small>')}if(r===null||p===null)unknown=true;}return unknown?'雨の予報 要確認':'今後48時間<small>目立つ雨なし</small>'}
-function render(data){if(!data||!data.current||!data.hourly||!data.hourly.time)throw new Error('incomplete');var now=nowTime(),today=key(now),tom=key(plus(now,1)),h=data.hourly,c=data.current;
-set('nowicon',typeof c.weather_code==='number'?icon(c.weather_code,c.is_day===1):'—');set('nowtemp',temp(c.temperature_2m));set('feel',num(c.apparent_temperature)+'℃');set('humid',pc(c.relative_humidity_2m));var dirs=['北','北東','東','南東','南','南西','西','北西'];set('wind',(typeof c.wind_speed_10m==='number'?c.wind_speed_10m.toFixed(1):'--')+'m/s '+(typeof c.wind_direction_10m==='number'?dirs[Math.round(c.wind_direction_10m/45)%8]:'--'));
-set('am',commute(h,today,7));set('pm',commute(h,today,17));set('tomcols',tomorrow(h,tom,0,'午前')+tomorrow(h,tom,12,'午後'));
-set('rainmsg',fetchFailed?'予報更新失敗<small>通信を確認してください</small>':rainMessage(h,now));showUmbrella(fetchFailed?'unknown':umbrellaState(h,now));lastData=data;lastWindow=today+'T'+now.getUTCHours();
-}
-function tick(){var d=nowTime(),date=key(d);set('clock',pad(d.getUTCHours())+':'+pad(d.getUTCMinutes()));set('date',(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日（'+W[d.getUTCDay()]+'）');if(lastDate&&lastDate!==date){lastData=null;showUmbrella('unknown');set('am','');set('pm','');set('tomcols','');set('nowicon','—');set('nowtemp',temp(null));set('feel','--℃');set('humid','--%');set('wind','--');set('rainmsg','日付更新・取得中');lastDate=date;update();return}lastDate=date;if(lastData&&lastWindow!==date+'T'+d.getUTCHours())try{render(lastData)}catch(e){}}
-function request(cb){
- var r=new XMLHttpRequest(),finished=false;
- function done(error,object){if(finished)return;finished=true;cb(error,object)}
- try{r.open('GET',API,true);r.timeout=18000;
- r.onreadystatechange=function(){if(r.readyState!==4)return;if(r.status>=200&&r.status<300){try{done(null,JSON.parse(r.responseText))}catch(e){done(e,null)}}else done(new Error('HTTP '+r.status),null)};
- r.onerror=function(){done(new Error('network'),null)};r.ontimeout=function(){done(new Error('timeout'),null)};r.send(null)
- }catch(e){done(e,null)}
-}
-
-function mock(){var d={current:{temperature_2m:14,apparent_temperature:13,relative_humidity_2m:95,wind_speed_10m:0.4,wind_direction_10m:0,weather_code:1,is_day:1},hourly:{time:[],temperature_2m:[],precipitation_probability:[],rain:[],showers:[],weather_code:[],is_day:[]}},h=d.hourly,base=nowTime();for(var n=0;n<6;n++){var day=key(plus(base,n));for(var t=0;t<24;t++){var wet=(n===0&&t>=16&&t<=19&&!/[?&]dry=1(?:&|$)/.test(window.location.search))||(n===1&&t>=8&&t<=10);h.time.push(day+'T'+pad(t)+':00');h.temperature_2m.push(Math.round((n?8:12)+6*Math.max(0,Math.sin((t-6)*Math.PI/16))));h.precipitation_probability.push(wet?60:0);h.rain.push(wet?.6:0);h.showers.push(0);h.weather_code.push((n===0&&t>=15&&t<=18&&!/[?&]dry=1(?:&|$)/.test(window.location.search))||(n===1&&t>=7&&t<=9)?61:t>=7&&t<17?(t%3?3:1):0);h.is_day.push(t>=7&&t<17?1:0)}}return d}
-function update(){if(fetching)return;if(demoMode()){render(mock());set('source','DEMO / Open-Meteo');return}fetching=true;request(function(err,data){fetching=false;if(err){fetchFailed=true;showUmbrella('unknown');set('source','更新失敗 / Open-Meteo');set('rainmsg','予報更新失敗<small>通信を確認してください</small>');return}try{fetchFailed=false;render(data);var d=nowTime();set('source','Open-Meteo '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes()))}catch(e){fetchFailed=true;showUmbrella('unknown');set('source','表示エラー');if(!lastData)set('rainmsg','予報データが不完全')}})}
-function fit(){var w=window.innerWidth||document.documentElement.clientWidth||600,h=window.innerHeight||document.documentElement.clientHeight||700,box=E('portrait'),stage=E('dashboard');var plain=/[?&]view=landscape(?:&|$)/.test(window.location.search),s=Math.min(1.14,(w-10)/(plain?660:540),(h-12)/(plain?540:660));if(!(s>0))s=1;var bw=(plain?660:540)*s,bh=(plain?540:660)*s;box.style.width=Math.floor(bw)+'px';box.style.height=Math.floor(bh)+'px';box.style.marginLeft=Math.max(0,Math.floor((w-bw)/2))+'px';box.style.marginTop=Math.max(0,Math.floor((h-bh)/2))+'px';var tr=plain?'scale('+s+')':window.location.search.indexOf('turn=left')>=0?'translate(0px,'+(660*s)+'px) rotate(-90deg) scale('+s+')':'translate('+(540*s)+'px,0px) rotate(90deg) scale('+s+')';stage.style.webkitTransform=tr;stage.style.transform=tr}
-fit();tick();update();setInterval(tick,10000);setInterval(update,30*60*1000);if(window.addEventListener){window.addEventListener('resize',fit,false);window.addEventListener('pageshow',tick,false);window.addEventListener('focus',tick,false)}
+function setPop(id,p){var e=E(id);e.className='hpop'+(p===null?' unknown':p>=50?' high':'');set(id,(p===null?'--':round(p))+'<small>%</small>')}
+function row(h,day,t){var i=find(h.time,day+'T'+pad(t)+':00'),j=find(h.time,day+'T'+pad(t+1)+':00');set('icon'+t,icon(val(h,'weather_code',i),val(h,'is_day',i)===1));set('temp'+t,temp(val(h,'temperature_2m',i)));setPop('pop'+t,val(h,'precipitation_probability',j))}
+function clear(){set('dailyicon','—');set('max',temp(null));set('min',temp(null));set('maxdiff','(--)');set('mindiff','(--)');var ts=[8,17];for(var i=0;i<ts.length;i++){var t=ts[i];set('icon'+t,'—');set('temp'+t,temp(null));setPop('pop'+t,null)}}
+function render(d){if(!d||!d.daily||!d.hourly||!d.daily.time||!d.hourly.time)throw new Error('missing data');var now=jst(),today=key(now),yesterday=key(shift(now,-1)),day=d.daily,h=d.hourly,i=find(day.time,today),j=find(day.time,yesterday);if(i<0)throw new Error('date missing');var hi=val(day,'temperature_2m_max',i),lo=val(day,'temperature_2m_min',i);set('dailyicon',icon(val(day,'weather_code',i),true));set('max',temp(hi));set('min',temp(lo));set('maxdiff',diff(hi,val(day,'temperature_2m_max',j)));set('mindiff',diff(lo,val(day,'temperature_2m_min',j)));row(h,today,8);row(h,today,17);loadedDay=today;E('footer').className='';set('status',demo()?'サンプル / Open-Meteo':'Open-Meteo '+pad(now.getUTCHours())+':'+pad(now.getUTCMinutes()))}
+function failed(){E('footer').className='error';if(loadedDay!==key(jst()))clear();set('status',loadedDay===key(jst())?'更新失敗・前回データ':'予報取得失敗')}
+function mock(){var now=jst(),today=key(now),d={daily:{time:[key(shift(now,-1)),today],temperature_2m_max:[16,18],temperature_2m_min:[9,8],weather_code:[2,2]},hourly:{time:[today+'T08:00',today+'T09:00',today+'T17:00',today+'T18:00'],temperature_2m:[14,15,13,12],precipitation_probability:[0,0,0,20],weather_code:[0,0,2,2],is_day:[1,1,1,0]}};if(/[?&]wet=1(?:&|$)/.test(window.location.search)){d.hourly.precipitation_probability[3]=100;d.hourly.weather_code[2]=61;d.daily.weather_code[1]=61}return d}
+function update(){if(fetching)return;if(demo()){render(mock());return}fetching=true;var r=new XMLHttpRequest(),done=false;
+ function finish(err,d){if(done)return;done=true;fetching=false;if(err){failed();return}try{render(d)}catch(e){failed()}}
+ try{r.open('GET',API,true);r.timeout=18000;r.onreadystatechange=function(){if(r.readyState!==4)return;if(r.status>=200&&r.status<300){try{finish(null,JSON.parse(r.responseText))}catch(e){finish(e,null)}}else finish(new Error('HTTP'),null)};r.onerror=function(){finish(new Error('network'),null)};r.ontimeout=function(){finish(new Error('timeout'),null)};r.send(null);setTimeout(function(){if(!done){finish(new Error('timeout'),null);try{r.abort()}catch(e){}}},20000)}catch(e){finish(e,null)}}
+function tick(){var d=jst(),k=key(d);set('day','伊丹市荒牧 '+(d.getUTCMonth()+1)+'/'+d.getUTCDate()+'（'+W[d.getUTCDay()]+'）');if(lastDate&&lastDate!==k){clear();loadedDay='';set('status','予報取得中…');lastDate=k;update();return}lastDate=k}
+function fit(){var w=window.innerWidth||document.documentElement.clientWidth||600,h=window.innerHeight||document.documentElement.clientHeight||700,box=E('portrait'),stage=E('dashboard'),plain=/[?&]view=landscape(?:&|$)/.test(window.location.search),s=Math.min(1.14,(w-10)/(plain?660:540),(h-12)/(plain?540:660));if(!(s>0))s=1;var bw=(plain?660:540)*s,bh=(plain?540:660)*s;box.style.width=Math.floor(bw)+'px';box.style.height=Math.floor(bh)+'px';box.style.marginLeft=Math.max(0,Math.floor((w-bw)/2))+'px';box.style.marginTop=Math.max(0,Math.floor((h-bh)/2))+'px';var tr=plain?'scale('+s+')':window.location.search.indexOf('turn=left')>=0?'translate(0px,'+(660*s)+'px) rotate(-90deg) scale('+s+')':'translate('+(540*s)+'px,0px) rotate(90deg) scale('+s+')';stage.style.webkitTransform=tr;stage.style.transform=tr}
+fit();tick();update();setInterval(tick,60000);setInterval(update,30*60*1000);if(window.addEventListener){window.addEventListener('resize',fit,false);window.addEventListener('pageshow',tick,false);window.addEventListener('focus',tick,false)}
 })();</script></body></html>
